@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>반가 Busan — Meet your people in the city of seagulls</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy: #0B2540;
+    --navy-2: #12345F;
+    --navy-3: #0E2C4E;
+    --coral: #FF6B45;
+    --lime: #D8F24C;
+    --pink: #FF3D80;
+    --cream: #FFF7EA;
+    --ink: #0F1E33;
+    --paper: #FFFCF6;
+    --max: 1200px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+  h1,h2,h3, .display{
+    font-family: 'Unbounded', sans-serif;
+    margin: 0;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  a{ color: inherit; text-decoration: none; }
+  img{ max-width: 100%; display:block; }
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  .eyebrow{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 7px; height:7px;
+    border-radius:50%;
+    background: var(--lime);
+    display:inline-block;
+  }
+  button, .btn{
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor:pointer;
+    border:none;
+    font-weight: 700;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{ transform: translateY(-3px); }
+  .btn-lime{ background: var(--lime); color: var(--navy); box-shadow: 0 0 0 0 rgba(216,242,76,0); }
+  .btn-lime:hover{ box-shadow: 0 10px 24px rgba(216,242,76,0.35); }
+  .btn-outline{
+    background: transparent;
+    border: 2px solid rgba(255,255,255,0.35);
+    color: #fff;
+  }
+  .btn-outline:hover{ border-color: #fff; }
+
+  /* reveal on scroll */
+  .reveal{ opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.is-visible{ opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce){
+    .reveal{ opacity:1; transform:none; transition:none; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; }
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 50;
+    background: rgba(11,37,64,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    transition: padding .25s ease;
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 20px 24px;
+    max-width: var(--max); margin: 0 auto;
+    transition: padding .25s ease;
+  }
+  header.scrolled .nav{ padding: 12px 24px; }
+  .logo{
+    font-family:'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .logo span{ color: var(--lime); }
+  .nav-links{
+    display:flex; gap: 32px;
+    font-size: 0.9rem; font-weight: 600;
+    color: rgba(255,255,255,0.75);
+  }
+  .nav-links a:hover{ color: #fff; }
+  .nav-cta{ display:flex; gap:14px; align-items:center; }
+  .nav-cta .btn{ padding: 11px 20px; font-size: 0.82rem; }
+  .hamburger{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    background: var(--navy);
+    color: #fff;
+    padding: 90px 0 0;
+    overflow: hidden;
+  }
+  .hero-inner{
+    max-width: var(--max); margin: 0 auto; padding: 40px 24px 160px;
+    position: relative; z-index: 3;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 7vw, 5.6rem);
+    font-weight: 900;
+    text-transform: uppercase;
+    margin-top: 22px;
+  }
+  .hero h1 .accent{ color: var(--coral); }
+  .hero h1 .accent2{ color: var(--lime); }
+  .hero p.sub{
+    max-width: 560px;
+    margin-top: 26px;
+    font-size: 1.15rem;
+    color: rgba(255,255,255,0.78);
+    font-weight: 500;
+  }
+  .hero-ctas{ display:flex; gap:18px; margin-top: 38px; flex-wrap: wrap; }
+  .scroll-hint{
+    margin-top: 60px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.5);
+    display:flex; align-items:center; gap:8px;
+  }
+
+  .hero-waves{
+    position:absolute; left:0; right:0; bottom:-2px; z-index:2; line-height:0;
+  }
+  .hero-blob{
+    position:absolute; border-radius:50%; filter: blur(60px); opacity:0.35; z-index:1;
+  }
+  .blob-1{ width:420px; height:420px; background: var(--coral); top:-120px; right:-100px; }
+  .blob-2{ width:320px; height:320px; background: var(--pink); bottom:60px; left:-80px; }
+
+  @keyframes floaty{
+    0%,100%{ transform: translateY(0px); }
+    50%{ transform: translateY(-14px); }
+  }
+  .float{ animation: floaty 6s ease-in-out infinite; }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee-band{
+    background: var(--coral);
+    color: var(--navy);
+    overflow:hidden;
+    padding: 14px 0;
+    white-space: nowrap;
+    position: relative;
+    z-index: 4;
+  }
+  .marquee-track{
+    display:inline-flex;
+    gap: 40px;
+    animation: scroll-left 26s linear infinite;
+  }
+  .marquee-track span{
+    font-family:'Unbounded', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    display:inline-flex; align-items:center; gap:40px;
+  }
+  @keyframes scroll-left{
+    from{ transform: translateX(0); }
+    to{ transform: translateX(-50%); }
+  }
+
+  /* ---------- STATS ---------- */
+  .stats{
+    background: var(--cream);
+    padding: 90px 0 70px;
+  }
+  .stats-grid{
+    display:grid; grid-template-columns: repeat(3,1fr);
+    gap: 32px;
+    border-top: 2px solid var(--ink);
+    padding-top: 40px;
+  }
+  .stat b{
+    font-family:'Unbounded', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    display:block;
+    color: var(--navy);
+  }
+  .stat span{
+    font-weight: 600;
+    color: rgba(15,30,51,0.65);
+    font-size: 0.95rem;
+  }
+  .stats-head{ display:flex; justify-content: space-between; align-items:flex-end; gap: 24px; flex-wrap: wrap; }
+  .stats-head p{ max-width: 420px; color: rgba(15,30,51,0.7); font-weight:500; }
+
+  /* ---------- EVENTS / TICKETS ---------- */
+  .events{ background: var(--cream); padding: 20px 0 100px; }
+  .section-head{ margin-bottom: 46px; }
+  .section-head h2{
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    text-transform: uppercase;
+    font-weight: 800;
+  }
+  .section-head p{ color: rgba(15,30,51,0.65); font-weight:500; margin-top:12px; max-width: 480px; }
+
+  .ticket-row{
+    display:flex;
+    gap: 28px;
+    overflow-x: auto;
+    padding: 10px 4px 30px;
+    scroll-snap-type: x mandatory;
+  }
+  .ticket-row::-webkit-scrollbar{ height: 6px; }
+  .ticket-row::-webkit-scrollbar-thumb{ background: rgba(15,30,51,0.2); border-radius: 4px; }
+
+  .ticket{
+    flex: 0 0 300px;
+    scroll-snap-align: start;
+    border-radius: 22px;
+    position: relative;
+    padding: 30px 26px 26px;
+    color: var(--paper);
+    transition: transform .3s ease, box-shadow .3s ease;
+    display:flex; flex-direction:column; gap:16px;
+    min-height: 300px;
+  }
+  .ticket:hover{ transform: translateY(-8px) rotate(-1deg); box-shadow: 0 20px 40px rgba(15,30,51,0.18); }
+  .ticket .t-eyebrow{ font-size:0.7rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; opacity:0.85; }
+  .ticket h3{ font-size: 1.35rem; text-transform: uppercase; font-weight:700; }
+  .ticket .t-date{ font-family:'Unbounded'; font-weight:700; font-size:1rem; }
+  .ticket .t-desc{ font-size: 0.9rem; opacity:0.85; font-weight:500; }
+  .ticket-perf{
+    position:relative;
+    margin: 4px 0 2px;
+    height: 1px;
+    border-top: 2px dashed rgba(255,247,234,0.45);
+  }
+  .ticket-perf::before, .ticket-perf::after{
+    content:""; position:absolute; top:50%; transform: translateY(-50%);
+    width:22px; height:22px; background: var(--cream); border-radius:50%;
+  }
+  .ticket-perf::before{ left:-40px; }
+  .ticket-perf::after{ right:-40px; }
+  .ticket-foot{ display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+  .ticket-foot .rsvp{
+    font-size:0.72rem; letter-spacing:0.1em; text-transform:uppercase; font-weight:800;
+    background: rgba(255,247,234,0.16); padding: 8px 14px; border-radius:999px;
+  }
+  .t1{ background: var(--navy); }
+  .t2{ background: var(--pink); }
+  .t3{ background: #1D6F5C; }
+  .t4{ background: var(--coral); }
+
+  /* ---------- HOW IT WORKS ---------- */
+  .how{ background: var(--navy); color:#fff; padding: 100px 0; }
+  .how .section-head p{ color: rgba(255,255,255,0.65); }
+  .how .section-head h2{ color:#fff; }
+  .how-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 20px;}
+  .how-step{ border-top: 2px solid rgba(255,255,255,0.18); padding-top: 22px; }
+  .how-step .num{ font-family:'Unbounded'; font-weight:800; color: var(--lime); font-size:1rem; }
+  .how-step h3{ font-size:1.4rem; text-transform:uppercase; margin: 12px 0 10px; }
+  .how-step p{ color: rgba(255,255,255,0.65); font-weight:500; font-size:0.95rem; }
+
+  /* ---------- STORIES ---------- */
+  .stories{ background: var(--cream); padding: 100px 0; }
+  .story-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 20px; }
+  .story-card{
+    background: var(--paper);
+    border-radius: 20px;
+    padding: 28px;
+    border: 2px solid rgba(15,30,51,0.08);
+    display:flex; flex-direction:column; gap:18px;
+    position: relative;
+  }
+  .story-card .tape{
+    position:absolute; top:-10px; left: 24px;
+    width: 60px; height: 20px;
+    background: var(--lime);
+    opacity:0.9;
+    transform: rotate(-4deg);
+  }
+  .story-quote{ font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+  .story-who{ display:flex; align-items:center; gap:12px; }
+  .avatar{
+    width:42px; height:42px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Unbounded'; font-weight:700; color:#fff; font-size:0.95rem;
+    flex-shrink:0;
+  }
+  .story-who b{ display:block; font-size:0.92rem; }
+  .story-who span{ font-size:0.8rem; color: rgba(15,30,51,0.55); }
+
+  /* ---------- CTA / FOOTER ---------- */
+  .cta{
+    background: var(--navy);
+    color:#fff;
+    padding: 110px 0 60px;
+    position: relative;
+    overflow:hidden;
+  }
+  .cta-inner{ text-align:center; max-width: 720px; margin: 0 auto; position:relative; z-index:2; }
+  .cta h2{
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    text-transform: uppercase;
+    font-weight: 900;
+  }
+  .cta h2 .accent{ color: var(--lime); }
+  .cta p{ color: rgba(255,255,255,0.7); margin-top:18px; font-weight:500; font-size:1.05rem; }
+  .signup{
+    margin-top: 36px;
+    display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+  }
+  .signup input{
+    padding: 16px 20px;
+    border-radius: 999px;
+    border: 2px solid rgba(255,255,255,0.25);
+    background: transparent;
+    color:#fff;
+    font-family:'Plus Jakarta Sans';
+    font-size: 0.95rem;
+    min-width: 260px;
+  }
+  .signup input::placeholder{ color: rgba(255,255,255,0.5); }
+  .signup input:focus{ outline: 2px solid var(--lime); border-color: transparent; }
+
+  footer{
+    margin-top: 90px;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap: wrap; gap: 16px;
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.5);
+  }
+  .footer-links{ display:flex; gap: 22px; }
+  .footer-links a:hover{ color:#fff; }
+
+  :focus-visible{ outline: 3px solid var(--lime); outline-offset: 3px; }
+
+  @media (max-width: 860px){
+    .nav-links{ display:none; }
+    .stats-grid{ grid-template-columns: 1fr; gap: 26px; }
+    .how-grid{ grid-template-columns: 1fr; gap: 30px; }
+    .story-grid{ grid-template-columns: 1fr; }
+    .stats-head{ flex-direction:column; align-items:flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav class="nav">
+    <div class="logo">반가<span>BUSAN</span></div>
+    <div class="nav-links">
+      <a href="#events">Events</a>
+      <a href="#how">How it works</a>
+      <a href="#stories">Stories</a>
+    </div>
+    <div class="nav-cta">
+      <a href="#join" class="btn btn-lime">Join free</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-blob blob-1 float"></div>
+  <div class="hero-blob blob-2 float" style="animation-delay:2s;"></div>
+  <div class="hero-inner">
+    <span class="eyebrow" style="color: var(--lime);">For expats, by expats · Busan since 2021</span>
+    <h1>Busan hits<br>different <span class="accent">with</span><br><span class="accent2">friends.</span></h1>
+    <p class="sub">Beach bonfires, language exchanges, sunrise hikes and midnight market crawls — find your people in the city of seagulls and neon.</p>
+    <div class="hero-ctas">
+      <a href="#join" class="btn btn-lime">Find your next meetup →</a>
+      <a href="#events" class="btn btn-outline">See what's on</a>
+    </div>
+    <div class="scroll-hint">↓ scroll — Haeundae, Gwangalli &amp; Seomyeon are waiting</div>
+  </div>
+  <div class="marquee-band">
+    <div class="marquee-track">
+      <span>HAEUNDAE · GWANGALLI · SEOMYEON · NAMPO-DONG · GAMCHEON · KYUNGSUNG · SONGJEONG · TAEJONGDAE ·</span>
+      <span>HAEUNDAE · GWANGALLI · SEOMYEON · NAMPO-DONG · GAMCHEON · KYUNGSUNG · SONGJEONG · TAEJONGDAE ·</span>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-head reveal">
+      <h2 class="display" style="font-size:clamp(1.6rem,4vw,2.4rem); text-transform:uppercase;">Not another group chat that dies in a week.</h2>
+      <p>Real meetups, every week, all over the city — run by expats who already found their footing here.</p>
+    </div>
+    <div class="stats-grid reveal">
+      <div class="stat"><b>2,400+</b><span>Active members</span></div>
+      <div class="stat"><b>45</b><span>Countries represented</span></div>
+      <div class="stat"><b>6</b><span>Meetups every week</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>What's on this month</h2>
+      <p>Grab a spot — most fill up in under a day. Swipe for more.</p>
+    </div>
+    <div class="ticket-row reveal">
+      <article class="ticket t1">
+        <span class="t-eyebrow">Beach · Haeundae</span>
+        <h3>Bonfire &amp; beach games</h3>
+        <div class="ticket-perf"></div>
+        <div class="t-date">SAT JUL 11 · 7:00 PM</div>
+        <p class="t-desc">Bring a jacket, we bring the speaker and the marshmallows.</p>
+        <div class="ticket-foot"><span class="rsvp">RSVP →</span><span>Free</span></div>
+      </article>
+      <article class="ticket t2">
+        <span class="t-eyebrow">Language · Seomyeon</span>
+        <h3>Language exchange night</h3>
+        <div class="ticket-perf"></div>
+        <div class="t-date">WED JUL 15 · 7:30 PM</div>
+        <p class="t-desc">Korean ↔ English, four rounds, zero pressure to be fluent.</p>
+        <div class="ticket-foot"><span class="rsvp">RSVP →</span><span>Free</span></div>
+      </article>
+      <article class="ticket t3">
+        <span class="t-eyebrow">Hike · Geumjeongsan</span>
+        <h3>Sunrise hike + toast</h3>
+        <div class="ticket-perf"></div>
+        <div class="t-date">SUN JUL 19 · 5:00 AM</div>
+        <p class="t-desc">Not a drill. The view from the fortress wall is worth the alarm.</p>
+        <div class="ticket-foot"><span class="rsvp">RSVP →</span><span>₩5,000</span></div>
+      </article>
+      <article class="ticket t4">
+        <span class="t-eyebrow">Night market · Gwangalli</span>
+        <h3>Night market crawl</h3>
+        <div class="ticket-perf"></div>
+        <div class="t-date">FRI JUL 24 · 8:00 PM</div>
+        <p class="t-desc">Street food, fairy lights over the water, and new friends.</p>
+        <div class="ticket-foot"><span class="rsvp">RSVP →</span><span>Free</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>How it works</h2>
+      <p>No membership fees, no awkward vetting. Three steps and you're in.</p>
+    </div>
+    <div class="how-grid reveal">
+      <div class="how-step">
+        <div class="num">01</div>
+        <h3>Find</h3>
+        <p>Browse meetups by neighborhood, vibe, or day of the week.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">02</div>
+        <h3>RSVP</h3>
+        <p>One tap. No group chats to beg your way into, no waitlists.</p>
+      </div>
+      <div class="how-step">
+        <div class="num">03</div>
+        <h3>Show up</h3>
+        <p>Flash your digital pass at the door. That's genuinely it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stories" id="stories">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <h2>From people who showed up</h2>
+      <p>A few of the 2,400 who stopped scrolling and said yes.</p>
+    </div>
+    <div class="story-grid reveal">
+      <div class="story-card">
+        <div class="tape"></div>
+        <p class="story-quote">"Moved here knowing nobody. Three weeks later I had a hiking crew and a favorite kimbap spot."</p>
+        <div class="story-who">
+          <div class="avatar" style="background:var(--coral);">P</div>
+          <div><b>Priya</b><span>India · Haeundae, since 2023</span></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="tape" style="background:var(--pink);"></div>
+        <p class="story-quote">"Best decision I made after landing in Korea. Showed up alone to a market crawl, left with a group chat that's still alive."</p>
+        <div class="story-who">
+          <div class="avatar" style="background:var(--navy);">D</div>
+          <div><b>Diego</b><span>Mexico · Nampo-dong</span></div>
+        </div>
+      </div>
+      <div class="story-card">
+        <div class="tape" style="background:#1D6F5C;"></div>
+        <p class="story-quote">"I came for a beach cleanup out of guilt. Stayed for the friend group I still see every week."</p>
+        <div class="story-who">
+          <div class="avatar" style="background:var(--pink);">A</div>
+          <div><b>Amara</b><span>Nigeria · Gwangalli</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="join">
+  <div class="hero-blob blob-1 float" style="opacity:0.2;"></div>
+  <div class="wrap cta-inner">
+    <h2>Your Busan era<br>starts <span class="accent">now.</span></h2>
+    <p>Join for free. Get the week's meetups straight to your inbox — cancel anytime, but you won't want to.</p>
+    <form class="signup" onsubmit="event.preventDefault(); this.querySelector('button').textContent='You\'re in! 🎉';">
+      <input type="email" required placeholder="your@email.com" aria-label="Email address">
+      <button type="submit" class="btn btn-lime">Get the invite</button>
+    </form>
+    <footer>
+      <span>Made with 🐚 in Busan · © 2026 반가 Busan</span>
+      <div class="footer-links">
+        <a href="#events">Events</a>
+        <a href="#stories">Stories</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="KakaoTalk">KakaoTalk</a>
+      </div>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
